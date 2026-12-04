@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#241914"><title>CafeFlow</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-wrap hidden">
+    <section class="auth-card">
+      <div class="brand-mark">C</div><p class="eyebrow">CAFE OPERATIONS</p><h1>CafeFlow</h1>
+      <p class="muted" data-i18n="auth_subtitle">A calmer way to run your cafe.</p>
+      <form id="auth-form">
+        <label data-i18n="email">Email</label><input id="auth-email" type="email" required autocomplete="username">
+        <label data-i18n="password">Password</label><input id="auth-password" type="password" required autocomplete="current-password">
+        <div class="auth-actions"><button class="btn primary" type="submit" data-i18n="sign_in">Sign in</button><button class="btn ghost" id="signup-btn" type="button" data-i18n="sign_up">Create account</button></div>
+      </form><p id="auth-error" class="error"></p><p class="tiny muted">Configure Supabase in <code>js/config.js</code> to enable accounts.</p>
+    </section>
+  </div>
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">C</div><div><strong>CafeFlow</strong><span>RUN SMOOTHLY. SERVE BETTER.</span></div></div>
+      <div class="branch-chip"><span class="dot"></span><span id="branch-name">Main branch</span></div>
+      <nav id="navigation">
+        <button class="nav-item active" data-view="dashboard">◫ <span data-i18n="dashboard">Dashboard</span></button>
+        <button class="nav-item" data-view="tasks">✓ <span data-i18n="tasks">Tasks</span></button>
+        <button class="nav-item" data-view="orders">▤ <span data-i18n="orders">Orders</span></button>
+        <button class="nav-item" data-view="inventory">▦ <span data-i18n="inventory">Inventory</span></button>
+        <button class="nav-item" data-view="suppliers">♧ <span data-i18n="suppliers">Suppliers</span></button>
+        <button class="nav-item" data-view="employees">♙ <span data-i18n="employees">Employees</span></button>
+        <button class="nav-item" data-view="assistant">✧ <span data-i18n="ai_assistant">AI assistant</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span data-i18n="settings">Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="user-avatar">CF</div><div><strong id="user-name">CafeFlow user</strong><span id="user-role">Employee</span></div></div><button id="signout-btn" class="btn ghost full" data-i18n="sign_out">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow" id="today-label">TODAY</p><h2 id="page-title">Dashboard</h2></div><div class="top-actions"><button id="language-btn" class="btn ghost">العربية</button><button id="sound-test" class="icon-btn" title="Test notification sound">♫</button><button id="notification-btn" class="icon-btn" title="Notifications">♧<span id="notification-count" class="count hidden">0</span></button></div></header>
+      <div id="toast" class="toast hidden"></div>
+      <section id="view-root"></section>
+      <footer>CafeFlow <span>·</span> Version 1 foundation</footer>
+    </main>
+  </div>
+  <dialog id="modal"><form method="dialog" id="modal-form"><div class="modal-head"><h3 id="modal-title">New item</h3><button class="icon-btn" value="cancel">×</button></div><div id="modal-content"></div><div class="modal-actions"><button class="btn ghost" value="cancel" data-i18n="cancel">Cancel</button><button class="btn primary" id="modal-submit" value="default" data-i18n="save">Save</button></div></form></dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script type="module" src="js/app.js"></script>
+</body></html>
